@@ -1,0 +1,11 @@
+project: savantenvs/extract-xiso
+target: extract-xiso
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/extract-xiso/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/build/fuzz/extract-xiso -l @@
+    max_length: 1000000
+    timeout: 10
